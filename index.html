@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Hub | Fresh Food Delivered in 30 Minutes</title>
+  <meta name="description" content="Order burgers, pizza, biryani, noodles and desserts from Food Hub. Fresh, fast, and free delivery above ₹399.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home">Food<span>Hub</span></a>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#how">How it works</a>
+      <button id="orders-btn" class="icon-btn" type="button" aria-label="My orders">🧾</button>
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+      <button id="cart-btn" class="cart-btn" type="button" aria-label="Open cart">Cart <span id="cart-count">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="eyebrow">Fresh · Fast · Reliable</p>
+        <h1>Hungry? Great food is <em>30 minutes</em> away.</h1>
+        <p class="lead">Freshly made meals from our kitchen to your door. Use code <b>WELCOME20</b> for 20% off your first order.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#menu">Order now</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+        <ul class="stats">
+          <li><b>4.8★</b> rating</li><li><b>30 min</b> delivery</li><li><b>₹399+</b> free delivery</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>🍕</span><span>🍔</span><span>🍜</span><span>🍰</span></div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="section-head">
+        <div><p class="eyebrow">Our menu</p><h2>Popular dishes</h2></div>
+        <div class="tools">
+          <input id="search" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+          <select id="sort" aria-label="Sort dishes">
+            <option value="popular">Most popular</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="rating">Top rated</option>
+          </select>
+          <label class="veg-toggle"><input id="veg-only" type="checkbox"> Veg only</label>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+      <div class="grid" id="grid"></div>
+      <p id="empty" class="empty" hidden>No dishes match your filters. Try clearing the search.</p>
+    </section>
+
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>1</b><h3>Choose</h3><p>Pick your favourites from the menu.</p></li>
+        <li><b>2</b><h3>Checkout</h3><p>Enter your address and apply a coupon.</p></li>
+        <li><b>3</b><h3>Enjoy</h3><p>Hot food at your door in about 30 minutes.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><strong class="flogo">FoodHub</strong><p>Fresh food, delivered fast.</p></div>
+      <div><strong>Explore</strong><a href="#menu">Menu</a><a href="#how">How it works</a></div>
+      <div><strong>Support</strong><p>Daily 10 AM – 11 PM</p><p>Cash on delivery</p></div>
+    </div>
+    <p class="copy">© 2026 Food Hub. All rights reserved.</p>
+  </footer>
+
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="drawer" class="drawer" aria-label="Your cart" aria-hidden="true">
+    <div class="drawer-head"><h2 id="drawer-title">Your cart</h2><button id="close-btn" class="icon-btn" type="button" aria-label="Close cart">✕</button></div>
+
+    <div id="panel-cart" class="panel">
+      <div id="cart-items" class="cart-items"></div>
+      <div id="cart-footer">
+        <form id="coupon-form" class="coupon">
+          <input id="coupon" placeholder="Coupon code" aria-label="Coupon code" autocomplete="off">
+          <button class="btn small" type="submit">Apply</button>
+        </form>
+        <p id="coupon-msg" class="coupon-msg" role="status"></p>
+        <dl class="bill" id="bill"></dl>
+        <button id="to-details" class="btn full" type="button">Continue to delivery</button>
+      </div>
+    </div>
+
+    <form id="panel-form" class="panel" hidden>
+      <button id="back-btn" class="link" type="button">← Back to cart</button>
+      <label for="f-name">Full name</label>
+      <input id="f-name" type="text" autocomplete="name" placeholder="e.g. Rahul Sharma" required>
+      <label for="f-phone">Mobile number</label>
+      <input id="f-phone" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit mobile number" placeholder="10-digit number" autocomplete="tel" required>
+      <label for="f-addr">Delivery address</label>
+      <textarea id="f-addr" rows="3" placeholder="House no., street, landmark, city, PIN" required></textarea>
+      <label for="f-note">Cooking note <small>(optional)</small></label>
+      <input id="f-note" type="text" placeholder="e.g. Less spicy">
+      <fieldset class="opts"><legend>Tip your rider</legend><div id="tips">
+        <button type="button" class="chip" data-tip="0" aria-pressed="true">None</button>
+        <button type="button" class="chip" data-tip="20" aria-pressed="false">₹20</button>
+        <button type="button" class="chip" data-tip="40" aria-pressed="false">₹40</button>
+        <button type="button" class="chip" data-tip="60" aria-pressed="false">₹60</button></div></fieldset>
+      <fieldset class="opts"><legend>Pay on delivery by</legend>
+        <label class="radio"><input type="radio" name="pay" value="Cash" checked> Cash</label>
+        <label class="radio"><input type="radio" name="pay" value="UPI"> UPI</label>
+        <label class="radio"><input type="radio" name="pay" value="Card"> Card</label></fieldset>
+      <button class="btn full" type="submit">Place order · <span id="pay-total"></span></button>
+    </form>
+
+    <div id="panel-done" class="panel done" hidden></div>
+    <div id="panel-orders" class="panel" hidden></div>
+  </aside>
+  <button id="mobile-cart" class="mobile-cart" type="button" hidden></button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
